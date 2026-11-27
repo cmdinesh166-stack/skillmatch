@@ -3,6 +3,28 @@ import streamlit as st
 
 API = "http://127.0.0.1:8000"
 
+ROADMAP = {
+    "python": "Learn basics, then pandas and numpy. Build 2 small projects. (2-3 weeks)",
+    "java": "Core Java, OOP, collections. Solve 50 DSA problems. (3-4 weeks)",
+    "sql": "SELECT, JOIN, GROUP BY, subqueries. Practice 40 queries. (1-2 weeks)",
+    "mysql": "Install MySQL, practice queries and joins on a sample database. (1 week)",
+    "machine learning": "Learn scikit-learn: regression, classification, evaluation. Do 2 projects. (4 weeks)",
+    "deep learning": "Neural network basics, then TensorFlow or PyTorch mini project. (4 weeks)",
+    "nlp": "Text cleaning, TF-IDF, then a small text classifier. (2-3 weeks)",
+    "excel": "Formulas, pivot tables, charts, VLOOKUP. (1 week)",
+    "power bi": "Import data, build a 1-page dashboard, publish it. (1-2 weeks)",
+    "tableau": "Connect a dataset and build 3 dashboards. (1-2 weeks)",
+    "data analysis": "pandas for cleaning and analysis on a Kaggle dataset. (2 weeks)",
+    "data visualization": "matplotlib or seaborn, plus one dashboard project. (1-2 weeks)",
+    "data structures": "Arrays, strings, linked lists, stacks, trees. Solve problems daily. (4 weeks)",
+    "big data": "Hadoop and Spark concepts, then a small PySpark exercise. (3 weeks)",
+    "spark": "PySpark basics: DataFrames and transformations. (2 weeks)",
+    "aws": "Cloud basics: EC2, S3, IAM. Try the free tier. (2 weeks)",
+    "azure": "Cloud basics: VMs, storage, a small deployment. (2 weeks)",
+    "linux": "Terminal commands, file permissions, shell basics. (1 week)",
+    "javascript": "Core JS, DOM, then a small web project. (3 weeks)",
+}
+
 st.set_page_config(page_title="SkillMatch", page_icon="🎯")
 st.title("🎯 SkillMatch")
 st.caption("Find companies that match your skills")
@@ -24,5 +46,9 @@ if st.button("Find companies"):
             st.write(f"Role: {r['role']}")
             if r["missing"]:
                 st.write("Missing skills: " + ", ".join(r["missing"]))
+                with st.expander("Learning roadmap"):
+                    for s in r["missing"]:
+                        tip = ROADMAP.get(s, "Search for a beginner course and build one mini project.")
+                        st.write(f"**{s}**: {tip}")
             else:
                 st.success("You have all the required skills")
