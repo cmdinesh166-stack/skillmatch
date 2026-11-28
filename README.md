@@ -27,10 +27,31 @@ Python, Pandas, NumPy, Scikit-learn, TF-IDF, Cosine Similarity, FastAPI, Streaml
 ![Roadmap](screenshots/roadmap.png)
 
 ## Run locally
-Place the Kaggle dataset `naukri_data_science_jobs_india.csv` at `data/jobs_raw.csv` before running.
 
-## Limitations
-The dataset covers data science jobs only, so recommendations are strongest for Python, SQL, ML and analytics skills.
+1. Place the Kaggle dataset `naukri_data_science_jobs_india.csv` at `data/jobs_raw.csv`
+2. Install the libraries:
+
+```
+pip install pandas numpy scikit-learn fastapi uvicorn streamlit requests
+```
+
+3. Clean the data:
+
+```
+python backend/clean.py
+```
+
+4. Start the backend:
+
+```
+uvicorn backend.main:app --reload
+```
+
+5. In a new terminal, start the UI:
+
+```
+streamlit run frontend/app.py
+```
 
 ## Author
 Dinesh Kumar C
