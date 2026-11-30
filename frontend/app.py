@@ -25,30 +25,49 @@ ROADMAP = {
     "javascript": "Core JS, DOM, then a small web project. (3 weeks)",
 }
 
+
+def show_results(results):
+    for r in results:
+        st.subheader(f"{r['company']} - {r['match']}%")
+        st.write(f"Role: {r['role']}")
+        if r["missing"]:
+            st.write("Missing skills: " + ", ".join(r["missing"]))
+            with st.expander("Learning roadmap"):
+                for s in r["missing"]:
+                    tip = ROADMAP.get(s, "Search for a beginner course and build one mini project.")
+                    st.write(f"**{s}**: {tip}")
+        else:
+            st.success("You have all the required skills")
+
+
 st.set_page_config(page_title="SkillMatch", page_icon="🎯")
 st.title("🎯 SkillMatch")
 st.caption("Find companies that match your skills")
 
-skills = requests.get(f"{API}/skills").json()
-selected = st.multiselect("Select your skills", skills)
 top_n = st.slider("Number of companies", 3, 10, 5)
+tab_skills, tab_resume = st.tabs(["Select skills", "Upload resume"])
 
-if st.button("Find companies"):
-    if not selected:
-        st.warning("Select at least one skill")
-    else:
+with tab_skills:
+    skills = requests.get(f"{API}/skills").json()
+    selected = st.multiselect("Select your skills", skills)
+    if st.button("Find companies"):
+        if not selected:
+            st.warning("Select at least one skill")
+        else:
+            res = requests.post(f"{API}/recommend", json={"skills": selected, "top_n": top_n})
+            show_results(res.json())
+
+with tab_resume:
+    uploaded = st.file_uploader("Upload your resume (PDF, DOCX or TXT)", type=["pdf", "docx", "txt"])
+    if uploaded and st.button("Scan resume"):
         res = requests.post(
-            f"{API}/recommend",
-            json={"skills": selected, "top_n": top_n},
+            f"{API}/scan-resume",
+            files={"file": (uploaded.name, uploaded.getvalue())},
+            params={"top_n": top_n},
         )
-        for r in res.json():
-            st.subheader(f"{r['company']} - {r['match']}%")
-            st.write(f"Role: {r['role']}")
-            if r["missing"]:
-                st.write("Missing skills: " + ", ".join(r["missing"]))
-                with st.expander("Learning roadmap"):
-                    for s in r["missing"]:
-                        tip = ROADMAP.get(s, "Search for a beginner course and build one mini project.")
-                        st.write(f"**{s}**: {tip}")
-            else:
-                st.success("You have all the required skills")
+        data = res.json()
+        if not data["skills"]:
+            st.warning("No known skills found in this resume. Try a text-based PDF or a DOCX.")
+        else:
+            st.success("Skills found in your resume: " + ", ".join(data["skills"]))
+            show_results(data["recommendations"])
