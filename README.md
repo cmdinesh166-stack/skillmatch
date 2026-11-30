@@ -55,6 +55,9 @@ streamlit run frontend/app.py
 ```
 pip install pandas numpy scikit-learn fastapi uvicorn streamlit requests pypdf python-docx python-multipart
 
+## Data
+Job data comes from the Kaggle dataset "<Data Science Jobs in India - Naukri.com>" by <Anandhu H>, released under the Open Data Commons Database Contents License (DbCL) v1.0. The file data/jobs_clean.csv in this repository is a cleaned, filtered version of that dataset.
+License – Database: Open Database, Contents: Database Contents
 
 ## Author
 Dinesh Kumar C
