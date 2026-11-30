@@ -10,6 +10,7 @@ Placement aspirants often do not know which companies and roles suit their skill
 - Skill gap analysis (missing skills for each job)
 - Learning roadmap for every missing skill
 - Fresher-friendly jobs only (up to 2 years of experience)
+- Resume scan: upload a PDF, DOCX or TXT resume, skills are detected automatically, and matching companies are shown
 
 ## How it works
 1. Job data (about 12,000 Naukri data science postings) is cleaned and filtered for fresher roles
@@ -52,6 +53,8 @@ uvicorn backend.main:app --reload
 ```
 streamlit run frontend/app.py
 ```
+pip install pandas numpy scikit-learn fastapi uvicorn streamlit requests pypdf python-docx python-multipart
+
 
 ## Author
 Dinesh Kumar C
