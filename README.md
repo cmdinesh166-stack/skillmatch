@@ -29,32 +29,10 @@ Python, Pandas, NumPy, Scikit-learn, TF-IDF, Cosine Similarity, FastAPI, Streaml
 
 ## Run locally
 
-1. Place the Kaggle dataset `naukri_data_science_jobs_india.csv` at `data/jobs_raw.csv`
-2. Install the libraries:
-
-```
-pip install pandas numpy scikit-learn fastapi uvicorn streamlit requests
-```
-
-3. Clean the data:
-
-```
-python backend/clean.py
-```
-
-4. Start the backend:
-
-```
-uvicorn backend.main:app --reload
-```
-
-5. In a new terminal, start the UI:
-
-```
-streamlit run frontend/app.py
-```
-pip install pandas numpy scikit-learn fastapi uvicorn streamlit requests pypdf python-docx python-multipart
-
+1. The cleaned file `data/jobs_clean.csv` is included. To rebuild it, place the Kaggle dataset `naukri_data_science_jobs_india.csv` at `data/jobs_raw.csv` and run `python backend/clean.py`.
+2. Install the libraries: `pip install -r requirements.txt`
+3. Start the backend: `uvicorn backend.main:app --reload`
+4. In a new terminal, start the UI: `streamlit run frontend/app.py`
 ## Data
 Job data comes from the Kaggle dataset "<Data Science Jobs in India - Naukri.com>" by <Anandhu H>, released under the Open Data Commons Database Contents License (DbCL) v1.0. The file data/jobs_clean.csv in this repository is a cleaned, filtered version of that dataset.
 License – Database: Open Database, Contents: Database Contents
