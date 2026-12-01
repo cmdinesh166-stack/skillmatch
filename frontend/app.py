@@ -1,7 +1,10 @@
 import requests
 import streamlit as st
 
-API = "http://127.0.0.1:8000"
+try:
+    API = st.secrets["API_URL"]
+except Exception:
+    API = "http://127.0.0.1:8000"
 
 ROADMAP = {
     "python": "Learn basics, then pandas and numpy. Build 2 small projects. (2-3 weeks)",
