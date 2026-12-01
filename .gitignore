@@ -224,3 +224,4 @@ __marimo__/
 data/*.csv
 .DS_Store
 !data/jobs_clean.csv
+!data/jobs_clean.csv
