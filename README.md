@@ -1,6 +1,8 @@
 # SkillMatch
 
 An NLP-based placement company recommender. A student selects the skills they know, or uploads a resume, and SkillMatch suggests suitable companies with a match percentage, the missing skills, and a learning roadmap.
+Live demo: https://skillmatch-8ujye56k5cd8fapppgnuxwk.streamlit.app
+
 
 ## Problem
 
