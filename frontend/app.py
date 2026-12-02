@@ -61,8 +61,11 @@ with tab_skills:
             show_results(res.json())
 
 with tab_resume:
-    uploaded = st.file_uploader("Upload your resume (PDF, DOCX or TXT)", type=["pdf", "docx", "txt"])
-    if uploaded and st.button("Scan resume"):
+    max_kb = 100
+    uploaded = st.file_uploader(f"Upload your resume (PDF, DOCX or TXT, max {max_kb} KB)", type=["pdf", "docx", "txt"])
+    if uploaded and uploaded.size > max_kb * 1024:
+        st.error(f"File is too large ({uploaded.size // 1024} KB). Please upload a resume under {max_kb} KB.")
+    elif uploaded and st.button("Scan resume"):
         res = requests.post(
             f"{API}/scan-resume",
             files={"file": (uploaded.name, uploaded.getvalue())},
