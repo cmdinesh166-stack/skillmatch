@@ -62,6 +62,18 @@ with tab_skills:
 
 with tab_resume:
     max_kb = 100
+    st.markdown(
+        """
+        <style>
+        [data-testid="stFileUploaderDropzoneInstructions"] small { font-size: 0; }
+        [data-testid="stFileUploaderDropzoneInstructions"] small::after {
+            content: "100KB per file • PDF, DOCX, TXT";
+            font-size: 0.875rem;
+        }
+        </style>
+        """,
+        unsafe_allow_html=True,
+    )
     uploaded = st.file_uploader(f"Upload your resume (PDF, DOCX or TXT, max {max_kb} KB)", type=["pdf", "docx", "txt"])
     if uploaded and uploaded.size > max_kb * 1024:
         st.error(f"File is too large ({uploaded.size // 1024} KB). Please upload a resume under {max_kb} KB.")
