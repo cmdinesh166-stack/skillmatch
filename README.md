@@ -116,4 +116,4 @@ Job data comes from the Kaggle dataset "Data Science Jobs in India - Naukri.com"
 
 ## Author
 
-Dinesh Kumar Cgit add README.md
+Dinesh Kumar C
